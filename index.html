@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Poetry by Namrah Arfin - A Collection of Thoughts</title>
+    <meta name="description" content="Explore the beautiful poetry collection by Namrah Arfin - verses that touch the soul and heal the heart">
+    <meta name="author" content="Namrah Arfin">
+    
+    <meta property="og:title" content="Poetry by Namrah Arfin - A Collection of Thoughts">
+    <meta property="og:description" content="Explore the beautiful poetry collection by Namrah Arfin - verses that touch the soul and heal the heart">
+    <meta property="og:type" content="website">
+    
+    <meta name="twitter:card" content="summary_large_image">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Poetry Website Design System - Elegant and Artistic */
+        
+        :root {
+            /* Elegant Dark Poetry Theme */
+            --background: hsl(220, 15%, 8%);
+            --foreground: hsl(30, 15%, 92%);
+            
+            --card: hsl(220, 15%, 12%);
+            --card-foreground: hsl(30, 15%, 90%);
+            
+            --popover: hsl(220, 15%, 10%);
+            --popover-foreground: hsl(30, 15%, 92%);
+            
+            /* Golden Accent for Poetry */
+            --primary: hsl(45, 85%, 65%);
+            --primary-foreground: hsl(220, 15%, 8%);
+            
+            --secondary: hsl(220, 15%, 18%);
+            --secondary-foreground: hsl(30, 15%, 85%);
+            
+            --muted: hsl(220, 15%, 16%);
+            --muted-foreground: hsl(30, 8%, 65%);
+            
+            --accent: hsl(280, 60%, 70%);
+            --accent-foreground: hsl(220, 15%, 8%);
+            
+            --destructive: hsl(0, 75%, 60%);
+            --destructive-foreground: hsl(30, 15%, 92%);
+            
+            --border: hsl(220, 15%, 20%);
+            --input: hsl(220, 15%, 16%);
+            --ring: hsl(45, 85%, 65%);
+            
+            /* Poetry-specific design tokens */
+            --poetry-gold: hsl(45, 85%, 65%);
+            --poetry-purple: hsl(280, 60%, 70%);
+            --poetry-soft: hsl(220, 15%, 25%);
+            
+            /* Typography */
+            --font-poetry: 'Playfair Display', serif;
+            --font-body: 'Inter', sans-serif;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: var(--background);
+            color: var(--foreground);
+            font-family: var(--font-body);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-poetry);
+        }
+        
+        .container {
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--background) 0%, hsl(220, 15%, 12%) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* Background Effects */
+        .background-effects {
+            position: fixed;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .floating-particle {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--poetry-gold);
+            opacity: 0.3;
+        }
+        
+        .main-content {
+            position: relative;
+            z-index: 10;
+        }
+        
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            text-align: center;
+        }
+        
+        .hero-content {
+            max-width: 1024px;
+            margin: 0 auto;
+        }
+        
+        .poetry-title {
+            font-size: clamp(2.5rem, 8vw, 6rem);
+            font-weight: bold;
+            background: linear-gradient(135deg, var(--poetry-gold) 0%, var(--poetry-purple) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-family: var(--font-poetry);
+            margin-bottom: 1rem;
+            opacity: 0;
+            transform: translateY(-20px);
+            animation: fadeInUp 0.8s ease-out 0.2s forwards;
+        }
+        
+        .hero-subtitle {
+            font-size: clamp(1.25rem, 4vw, 2rem);
+            color: var(--muted-foreground);
+            font-family: var(--font-poetry);
+            font-style: italic;
+            margin-bottom: 2rem;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out 0.4s forwards, breathe 3s ease-in-out infinite;
+        }
+        
+        .hero-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 2rem;
+            color: var(--poetry-gold);
+            opacity: 0;
+            animation: fadeInUp 0.6s ease-out 0.6s forwards;
+        }
+        
+        .divider-line {
+            width: 64px;
+            height: 1px;
+            background: linear-gradient(to right, transparent, var(--poetry-gold), transparent);
+            animation: scaleX 3s ease-in-out infinite;
+        }
+        
+        .divider-symbol {
+            font-size: 1.125rem;
+            font-family: var(--font-poetry);
+        }
+        
+        /* Poems Section */
+        .poems-section {
+            padding: 5rem 1rem;
+        }
+        
+        .poems-container {
+            max-width: 1024px;
+            margin: 0 auto;
+        }
+        
+        .section-title {
+            font-size: clamp(2rem, 6vw, 4rem);
+            font-family: var(--font-poetry);
+            text-align: center;
+            margin-bottom: 4rem;
+            color: var(--poetry-gold);
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        
+        .poems-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 4rem;
+        }
+        
+        .poem-card {
+            border-radius: 0.75rem;
+            border: 1px solid var(--border);
+            padding: 2rem;
+            background: linear-gradient(145deg, var(--card) 0%, hsl(220, 15%, 16%) 100%);
+            box-shadow: 0 10px 30px -5px hsl(220, 15%, 4%, 0.3);
+            position: relative;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.3s ease;
+        }
+        
+        .poem-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 0 40px hsl(45, 85%, 65%, 0.1);
+        }
+        
+        .poem-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .poem-title {
+            font-size: clamp(1.5rem, 4vw, 3rem);
+            font-family: var(--font-poetry);
+            color: var(--poetry-gold);
+            margin-bottom: 0.5rem;
+            opacity: 0;
+            transform: translateX(-20px);
+        }
+        
+        .poem-date {
+            font-size: 0.875rem;
+            color: var(--muted-foreground);
+            display: block;
+            margin-bottom: 1.5rem;
+            opacity: 0;
+        }
+        
+        .poem-content {
+            font-size: 1.125rem;
+            line-height: 1.8;
+            font-family: var(--font-poetry);
+            white-space: pre-line;
+            margin-bottom: 1.5rem;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        
+        .poem-author {
+            text-align: right;
+            font-style: italic;
+            color: var(--primary);
+            font-weight: 500;
+            font-family: var(--font-poetry);
+            opacity: 0;
+            transform: translateX(20px);
+        }
+        
+        /* Footer */
+        .footer {
+            padding: 3rem 1rem;
+            text-align: center;
+            border-top: 1px solid var(--border);
+        }
+        
+        .footer-text {
+            color: var(--muted-foreground);
+            font-family: var(--font-poetry);
+            font-style: italic;
+            animation: breathe 4s ease-in-out infinite;
+        }
+        
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes breathe {
+            0%, 100% { opacity: 0.7; }
+            50% { opacity: 1; }
+        }
+        
+        @keyframes scaleX {
+            0%, 100% { transform: scaleX(0); }
+            50% { transform: scaleX(1); }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); opacity: 0; }
+            50% { transform: translateY(-100px); opacity: 1; }
+        }
+        
+        @keyframes glowPulse {
+            0%, 100% { transform: scale(1); opacity: 0.1; }
+            50% { transform: scale(1.2); opacity: 0.2; }
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero {
+                padding: 2rem 1rem;
+            }
+            
+            .poems-section {
+                padding: 3rem 1rem;
+            }
+            
+            .poem-card {
+                padding: 1.5rem;
+            }
+            
+            .hero-divider {
+                gap: 1rem;
+            }
+            
+            .divider-line {
+                width: 32px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="background-effects">
+            </div>
+        
+        <div class="main-content">
+            <section class="hero">
+                <div class="hero-content">
+                    <h1 class="poetry-title">Poetry by Namrah Arfin</h1>
+                    <p class="hero-subtitle">"Words that touch the soul, verses that heal the heart"</p>
+                    <div class="hero-divider">
+                        <div class="divider-line"></div>
+                        <span class="divider-symbol">✦</span>
+                        <div class="divider-line"></div>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="poems-section">
+                <div class="poems-container">
+                    <h2 class="section-title">A Collection of Thoughts</h2>
+                    
+                    <div class="poems-grid">
+                        <article class="poem-card">
+                            <h3 class="poem-title">SOMETIMES</h3>
+                            <time class="poem-date">November 24, 2020</time>
+                            <div class="poem-content">Sometimes, it is "Do or Die"
+Sometimes happy, sometimes cry.
+
+Sometimes, there's No Second Chance
+Sometimes scrutinize, sometimes just a glance.
+
+Sometimes, it is "Now or Never"
+Sometimes occasionally, sometimes Forever.
+
+Sometimes hold tight, sometimes let go
+Sometimes go with the flow, sometimes against the flow.
+
+Sometimes Pessimism, sometimes Optimism
+Sometimes altruism, sometimes egotism.
+
+Sometimes fly, sometimes confine in cage
+Life is not same in all the stages.
+
+Sometimes loyal, sometimes betray
+It is You, who has to find the Way.</div>
+                            <div class="poem-author">~NAMRAH ARFIN</div>
+                        </article>
+                        
+                        <article class="poem-card">
+                            <h3 class="poem-title">THE ECHOING GIGGLES THIS PANDEMIC STOLE!</h3>
+                            <time class="poem-date">November 14, 2020</time>
+                            <div class="poem-content">Takes place once in hundred years,
+Stole the smile, one wears.
+
+Seemed a joke to everyone in starting,
+Then people started awkwardly reacting.
+
+Year 2020 became a year of remembrance,
+Of free time, people lost the importance.
+
+Humans were afraid of meeting others,
+Mask was the essential cover.
+
+The crowding of people on intersections,
+Even a house was divided into sections.
+
+In this pandemic, let's be united,
+To make our country again lighted.</div>
+                            <div class="poem-author">~NAMRAH ARFIN</div>
+                        </article>
+                        
+                        <article class="poem-card">
+                            <h3 class="poem-title">THIS GENERATION CANNOT FIX ANYTHING!</h3>
+                            <time class="poem-date">November 14, 2020</time>
+                            <div class="poem-content">This generation is purely a mess,
+Which cannot worry about anything less.
+
+With fake Smiles and pretty lies,
+Is where this generation cries.
+
+Can be noted by 'lost generation',
+They burden themselves with tension.
+
+From crying in the beds,
+Without taking any rest.
+
+Till the eyes get swell up,
+This generation cannot fix themselves.
+
+From laughing with the crew,
+While dead inside a few.
+
+Shedding the tears about something,
+This generation cannot fix anything.</div>
+                            <div class="poem-author">~NAMRAH ARFIN</div>
+                        </article>
+                        
+                        <article class="poem-card">
+                            <h3 class="poem-title">ऐ खुदा!</h3>
+                            <time class="poem-date">November 14, 2020</time>
+                            <div class="poem-content">क्या थी उनकी खता, जिनके पास कुछ नहीं है,
+और एक तराफ जिनके पास सब कुछ है लेकिन नशूकरे हैं।
+
+क्या थी उनकी खता, जिनमें अदब है पर अच्छे घर का नहीं,
+और एक तरफ लोग जो है अच्छे घर के लेकिन ज़रा सा भी अदब नहीं।
+
+क्या थी खता उस मजबूर की, जिसका इस दुनिया में कोई नहीं,
+और एक तरफ लोग जिनके सब हैं लेकिन मानता नहीं।
+
+क्या थी अनकी खता, जो अपने होने पर अफसूस करते और बांध बांध अपने आप को कोस्ते,
+और एक तरफ वो लोग, जिनके पास सब पास सब है लेकिन उस चीज़ को समझते नहीं।
+
+क्या थी उनकी खता, जो पढ़ना चाह कर भी नहीं पढ़ सकता,
+और एक तरफ वो लोग जो पढ़ना ना चहेते लेकिन ज़बर्दस्ती पढ़ना पढ़ता।
+
+क्या थी उनकी खता, जिनके पास रेहने की लिये ढांग की छत नहीं,
+और एक तरफ लोग जिनके पास होकर भी वहाँ चाहते रहना नहीं।
+
+क्या थी उनकी खता, जिसने अपने माँ-बाप को जल्दी ही ही खो दिया,
+और एक तराफ वो लोग जिनको उनके होने ना होने से कोई फर्क ना दिखाई दिया।
+
+क्या थी उनकी खता, जो लोग बेटी के लिए तरसस्ते हैं,
+और एक तराफ हैं लोग जो बेटी को ज़िंदा जलाते हैं|
+
+क्या थी उनकी खता, जो समझदार नहीं और बेटो के लिए ज़्यादा खुशियाँ मनाते,
+और एक तरफ वो सुलझे लोग जो बेटे या बेटी में कोई फरक ना समझते।
+
+क्यूँ करते हैं हम लोग इतना दुश्त वेहवाआर जब की हम सब हैं बनावट खुदा की,
+क्या उनको रेहना का कोई हक नहीं जब कि हम सब ही हैं बनावत खुदा की।</div>
+                            <div class="poem-author">~ नमराह आरफि़न</div>
+                        </article>
+                        
+                        <article class="poem-card">
+                            <h3 class="poem-title">BE MY......</h3>
+                            <time class="poem-date">November 10, 2020</time>
+                            <div class="poem-content">Be my Light
+When Darkness strikes hard,
+Be my Talkative Fellow
+When Silence guards.
+
+Be my Happiness
+When Sadness slay,
+Be my Peace
+When Bad Times play.
+
+Be my Blessings
+When Curses find ways,
+Be my Everlasting soul
+When No One stays.
+
+Be my Bold Soul
+When I lack courage,
+Be my Intelligence
+When I run for percentage.
+
+By my Excitement
+When I'm struck with boredom,
+Be my Strength
+For the Fears I need to overcome.
+
+Be my Sweetness
+When I loose my taste,
+Be my Leisure
+When I make haste.
+
+Be my Tissue
+When my eyes are filled with tears,
+Be my Confidence
+When I'm surrounded with fears.
+
+Be my Heart-beat
+When my heart no longer wants to beat,
+Be my Support
+When the negative thoughts in my mind, needs to be defeat.
+
+Be the Music
+Which is soothing to my senses,
+Be the Best of Memories
+Which I want to keep Forever.
+
+Be my Solution
+When I'm struck in Confusions,
+Be my Beginning
+And let's walk till Conclusions.</div>
+                            <div class="poem-author">-NAMRAH ARFIN</div>
+                        </article>
+                        
+                        <article class="poem-card">
+                            <h3 class="poem-title">SHE- A GEM</h3>
+                            <time class="poem-date">November 10, 2020</time>
+                            <div class="poem-content">She is still daddy's lil girl,
+Who is no less than a pearl.
+
+She is still mum's barbie doll,
+Who never let anyone fall.
+
+At times, stubborn as hell
+And cries loudly 'daddy' when she fells.
+
+In private, as sweet as a crybaby,
+She carry herself like a strong lady.
+
+A queen of drama's and tantrums,
+She is worth a thousand platinum.
+
+Withheld almost all the talents,
+She, a bold princess of a gallant.
+
+As alluring as a flower in heaven,
+Disguise as a girl, she is a diamond equal to seven.
+
+Her heart is of gold,
+In a perfect way, she has been mould.
+
+She is a shine of anticipation,
+Always a sign of motivation.
+
+Only goodness she reflect,
+Should always be honoured with respect.
+
+She is JUST PERFECT,
+She is JUST PERFECT.</div>
+                            <div class="poem-author">-NAMRAH ARFIN</div>
+                        </article>
+                        
+                        <article class="poem-card">
+                            <h3 class="poem-title">BEFRIEND YOUR FLAWS</h3>
+                            <time class="poem-date">November 10, 2020</time>
+                            <div class="poem-content">Does anybody tell you? That you look wonderful with those scars,
+"At night, even I'm alone in the sky", exclaimed the stars.
+
+Till when, will the mindset of people scares you?
+And at night, your breath, which you hardly bares.
+
+"You are the most amazing soul", even the mirror says,
+Then why, you allow others to embarrass you in different ways.
+
+You are just Perfect with your flaws,
+"You do not deserve anything" says none laws.
+
+You actually deserve, for being so strong, an applause.
+Then, why everytime, you think of taking a step ahead, you pause?
+
+So without wasting another second:
+Accept the blemishes which one owes,
+
+Life is, no less than a treasure, when one glows.
+The only access to a healthy life is to embrace our imperfections,
+
+If embraced, society would be full of affections.</div>
+                            <div class="poem-author">– NAMRAH ARFIN</div>
+                        </article>
+                    </div>
+                </div>
+            </section>
+            
+            <footer class="footer">
+                <p class="footer-text">© Namrah Arfin - Poetry Collection</p>
+            </footer>
+        </div>
+    </div>
+    
+    <script>
+        // Create floating particles
+        function createFloatingParticles() {
+            const backgroundEffects = document.querySelector('.background-effects');
+            
+            for (let i = 0; i < 6; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'floating-particle';
+                particle.style.left = Math.random() * window.innerWidth + 'px';
+                particle.style.top = Math.random() * window.innerHeight + 'px';
+                particle.style.animation = `float ${8 + i * 2}s ease-in-out infinite ${i * 1.5}s`;
+                backgroundEffects.appendChild(particle);
+            }
+        }
+        
+        // Intersection Observer for scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '-50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    
+                    // Animate poem card elements
+                    if (entry.target.classList.contains('poem-card')) {
+                        const title = entry.target.querySelector('.poem-title');
+                        const date = entry.target.querySelector('.poem-date');
+                        const content = entry.target.querySelector('.poem-content');
+                        const author = entry.target.querySelector('.poem-author');
+                        
+                        setTimeout(() => {
+                            title.style.opacity = '1';
+                            title.style.transform = 'translateX(0)';
+                            title.style.transition = 'all 0.6s ease 0.2s';
+                        }, 100);
+                        
+                        setTimeout(() => {
+                            date.style.opacity = '1';
+                            date.style.transition = 'opacity 0.6s ease 0.3s';
+                        }, 200);
+                        
+                        setTimeout(() => {
+                            content.style.opacity = '1';
+                            content.style.transform = 'translateY(0)';
+                            content.style.transition = 'all 0.8s ease 0.4s';
+                        }, 300);
+                        
+                        setTimeout(() => {
+                            author.style.opacity = '1';
+                            author.style.transform = 'translateX(0)';
+                            author.style.transition = 'all 0.6s ease 0.6s';
+                        }, 500);
+                    }
+                    
+                    // Animate section title
+                    if (entry.target.classList.contains('section-title')) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                        entry.target.style.transition = 'all 0.6s ease';
+                    }
+                }
+            });
+        }, observerOptions);
+        
+        // Initialize animations and observers
+        document.addEventListener('DOMContentLoaded', () => {
+            createFloatingParticles();
+            
+            // Observe poem cards and section title
+            document.querySelectorAll('.poem-card, .section-title').forEach((el) => {
+                observer.observe(el);
+            });
+            
+            // Add staggered animation delays to poem cards
+            document.querySelectorAll('.poem-card').forEach((card, index) => {
+                card.style.transitionDelay = `${index * 0.1}s`;
+            });
+        });
+        
+        // Handle window resize for particles
+        window.addEventListener('resize', () => {
+            // Remove existing particles
+            document.querySelectorAll('.floating-particle').forEach(particle => {
+                particle.remove();
+            });
+            
+            // Recreate particles with new positions
+            createFloatingParticles();
+        });
+        
+        // Add smooth scrolling for better experience
+        document.documentElement.style.scrollBehavior = 'smooth';
+    </script>
+</body>
+</html>
